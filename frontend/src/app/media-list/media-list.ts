@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Media } from '../media';
 import { MediaItem } from '../media.model';
@@ -11,9 +11,9 @@ import { MediaItem } from '../media.model';
   styleUrl: './media-list.css'
 })
 export class MediaList implements OnInit {
-  items: MediaItem[] = [];
-  loading = true;
-  error = '';
+  items = signal<MediaItem[]>([]);
+  loading = signal(true);
+  error = signal('');
 
   constructor(private mediaService: Media) {}
 
@@ -22,10 +22,10 @@ export class MediaList implements OnInit {
   }
 
   cargarMedia(): void {
-    this.loading = true;
+    this.loading.set(true);
     this.mediaService.getMedia().subscribe({
-      next: (data) => { this.items = data; this.loading = false; },
-      error: (err) => { this.error = 'No se pudo conectar con el backend.'; this.loading = false; console.error(err); }
+      next: (data) => { this.items.set(data); this.loading.set(false); },
+      error: (err) => { this.error.set('No se pudo conectar con el backend.'); this.loading.set(false); console.error(err); }
     });
   }
 }

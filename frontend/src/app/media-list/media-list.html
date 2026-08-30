@@ -7,11 +7,11 @@
   <a routerLink="/media/nuevo" class="btn btn--primary">+ Agregar nuevo</a>
 </div>
 
-@if (loading) {
+@if (loading()) {
   <p class="state-message">Cargando...</p>
-} @else if (error) {
-  <p class="state-message state-message--error">{{ error }}</p>
-} @else if (items.length === 0) {
+} @else if (error()) {
+  <p class="state-message state-message--error">{{ error() }}</p>
+} @else if (items().length === 0) {
   <div class="empty-state">
     <span class="empty-state__icon">🎞️</span>
     <p>Todavía no hay nada en tu catálogo.</p>
@@ -19,7 +19,7 @@
   </div>
 } @else {
   <div class="media-grid">
-    @for (item of items; track item.id) {
+    @for (item of items(); track item.id) {
       <div class="media-card">
         <div class="media-card__poster">
           <span class="media-card__poster-icon">{{ item.type === 'PELICULA' ? '🎬' : '📺' }}</span>

@@ -9,6 +9,9 @@ API_URL = os.environ.get("API_URL", "http://spring-backend:8080/api/media")
 COLORS = {"PELICULA": "#2a78d6", "SERIE": "#eb6834"}
 
 st.set_page_config(page_title="Media Dashboard", page_icon="🎬")
+
+st.link_button("⬅️ Volver a Media Manager", "http://localhost:80")
+
 st.title("Dashboard de Análisis - Colección de Medios")
 
 
